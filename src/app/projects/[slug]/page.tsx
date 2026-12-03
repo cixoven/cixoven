@@ -9,6 +9,12 @@ type ProjectDetailPageProps = {
     }>;
 };
 
+export function generateStaticParams() {
+    return projects.map((project) => ({
+        slug: project.slug,
+    }));
+}
+
 export default async function ProjectDetailPage({
     params,
 }: ProjectDetailPageProps) {
